@@ -1,0 +1,33 @@
+# local tools
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+__pycache__/
+*.py[cod]
+node_modules/
+.venv/
+build/
+*.zip
+*.tmp
+*.swp
+# private runtime files
+.env*
+config.yaml*
+config.yml*
+*.log
+*.conf
+*.key
+*.pem
+*.backup
+*.rsc
+*.dat
+*.mmdb
+cache.db
+*.har
+*.tgz
+*.gz
+subscription*
+proxy-providers/
+provider-rules/
+scripts-post/
