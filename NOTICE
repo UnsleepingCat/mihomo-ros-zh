@@ -1,3 +1,12 @@
+Upstream project: mihomo-ros
+Original author: Medium1992
+https://github.com/Medium1992/mihomo-ros
+
+We thank Medium1992 and the upstream contributors for the RouterOS container,
+the built-in web configuration panel and its startup script support.
+mihomo-ros-zh is an independently maintained, unofficial Simplified Chinese
+translation and UI extension that depends on mihomo-ros.
+
 OpenClash Chinese UI terminology
 https://github.com/vernesong/OpenClash
 

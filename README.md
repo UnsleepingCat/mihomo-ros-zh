@@ -1,5 +1,18 @@
 # mihomo-ros-zh
 
+> **上游主项目 · [Medium1992/mihomo-ros](https://github.com/Medium1992/mihomo-ros)**
+>
+> **原作者 · [Medium1992](https://github.com/Medium1992)**
+
+感谢 **Medium1992** 开发并公开分享 mihomo-ros，也感谢所有为主项目作出贡献的开发者。我们在 RouterOS 上使用的 Mihomo 容器、内置 Web 配置面板和启动脚本机制都来自上游。**没有 Medium1992 的工作，就不会有这个中文翻译项目。**
+
+本仓库是独立维护的非官方中文扩展，负责简体中文翻译、界面适配和自定义规则编辑功能。补丁依赖上游面板，无法单独运行。
+
+- **首次部署**请先阅读 [主项目安装说明](https://github.com/Medium1992/mihomo-ros#readme)。如果这个面板对你有帮助，欢迎为[原项目](https://github.com/Medium1992/mihomo-ros)点亮 Star。
+- **已安装 mihomo-ros** 可直接查看[中文补丁安装步骤](#安装)。翻译和补丁问题请在[本仓库反馈](https://github.com/UnsleepingCat/mihomo-ros-zh/issues)。
+
+## 中文补丁功能
+
 **为 mihomo-ros 内置配置面板提供简体中文菜单，沿用 OpenClash 的中文术语。**
 
 如果你习惯在 OpenClash 里找「策略组配置」「代理集配置」和「规则设置」，这份补丁会把它们放回熟悉的位置。界面优先使用微软雅黑，YAML 和 Shell 编辑器保留等宽字体。
