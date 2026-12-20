@@ -1,0 +1,47 @@
+<svg viewBox="0 0 1040 480" xmlns="http://www.w3.org/2000/svg" width="1040" height="480" role="img" aria-labelledby="title desc">
+<title id="title">mihomo-ros-zh 中文菜单示意</title><desc id="desc">配置管理中选中策略组配置，显示示例和应用配置按钮。</desc>
+<style>
+text{font:15px "Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;fill:#e4e8ef}
+.m{font:15px Consolas,monospace;fill:#9ec9f9}.au{fill:#ffc874}.muted{fill:#acb5c3;font-size:14px}.kw{fill:#bea3ee}.value{fill:#b8dca6}
+</style>
+<rect width="1040" height="480" rx="16" fill="#14181f"/>
+<rect x="24" y="18" width="32" height="32" rx="8" fill="#f3c16a"/>
+<text x="30" y="42" style="font:bold 24px monospace;fill:#14181f">m</text>
+<text x="69" y="41" style="font:bold 20px sans-serif">mihomo-ros-zh</text>
+<text x="1010" y="40" text-anchor="end" class="muted">简体中文菜单  /  界面示意</text>
+<rect x="22" y="66" width="996" height="393" rx="10" fill="#222630"/>
+<path d="M177 66v393 M370 66v393 M370 112h648" stroke="#3b4352"/>
+<path d="M22 83h155v38H22z M178 320h191v33H178z" fill="#353639"/>
+<path d="M24 83v38M179 320v33" stroke="#f3c16a" stroke-width="3"/>
+<text x="48" y="107" class="au">配置管理</text>
+<text x="48" y="151" class="">启动前脚本</text>
+<text x="48" y="195" class="">启动后脚本</text>
+<text x="48" y="239" class="">代理集文件</text>
+<text x="48" y="283" class="">规则集文件</text>
+<text x="48" y="327" class="">实用工具</text>
+<text x="201" y="103" class="muted">配置文件编辑</text>
+<text class="" x="201" y="138">配置文件</text>
+<text class="" x="201" y="172">常规设置</text>
+<text class="" x="201" y="206">DNS 设置</text>
+<text class="" x="201" y="240">域名嗅探</text>
+<text class="" x="201" y="274">TUN 模式</text>
+<text class="" x="201" y="308">服务器节点配置</text>
+<text class="au" x="201" y="342">策略组配置</text>
+<text class="" x="201" y="376">代理集配置</text>
+<text class="" x="201" y="410">规则设置</text>
+<text class="" x="201" y="444">规则集</text>
+<text x="402" y="95" class="muted">config.yaml  ›  策略组配置</text>
+<text x="400" y="158" style="font-size:24px;font-weight:bold">策略组配置</text>
+<text x="400" y="190" class="muted">组合节点和代理集，设置手动选择、自动测速或故障转移。</text>
+<rect x="400" y="213" width="588" height="160" rx="7" fill="#151922"/>
+<g class="m">
+<text class="m" x="421" y="240">proxy-groups:</text>
+<text class="m" x="439" y="262">- name: <tspan class="value">PROXY</tspan></text>
+<text class="m" x="457" y="284">type: <tspan class="value">select</tspan></text>
+<text class="m" x="457" y="306">proxies:</text>
+<text class="m" x="475" y="328">- <tspan class="value">DIRECT</tspan></text>
+<text class="m" x="475" y="350">- <tspan class="value">REJECT</tspan></text>
+</g>
+<rect x="777" y="396" width="99" height="39" rx="6" fill="#343b48"/><text x="796" y="421">配置校验</text>
+<rect x="888" y="396" width="100" height="39" rx="6" fill="#f3c16a"/><text x="908" y="421" style="fill:#171a20;font-weight:bold">应用配置</text>
+</svg>

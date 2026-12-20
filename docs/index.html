@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>mihomo-ros-zh · 中文菜单预览</title>
+<link rel="stylesheet" href="demo.css">
+<link rel="stylesheet" href="../src/panel.css">
+</head>
+<body>
+<main class="demo">
+  <header><div class="brand"><span class="mark">m</span> mihomo-ros-zh</div><div class="badge">离线预览</div></header>
+  <section class="workspace">
+    <nav class="act">
+      <button class="act-btn active" data-view="yaml"><span class="act-label">Конфиг</span></button>
+      <button class="act-btn" data-view="scripts"><span class="act-label">Pre-скрипты</span></button>
+      <button class="act-btn" data-view="scripts-post"><span class="act-label">Post-скрипты</span></button>
+      <button class="act-btn" data-view="proxy-providers"><span class="act-label">proxy-providers</span></button>
+      <button class="act-btn" data-view="provider-rules"><span class="act-label">provider-rules</span></button>
+      <button class="act-btn" data-view="tools"><span class="act-label">Инструменты</span></button>
+    </nav>
+    <aside id="filesPanel">
+      <h2 id="filesTitle">Разделы</h2><ul id="filesList"></ul><div id="filesHint"></div>
+    </aside>
+    <article>
+      <div class="bar"><span id="cfgPath">config.yaml</span><span>示例</span></div>
+      <div class="reading">
+        <p class="kicker" id="current"></p>
+        <h1 id="heading"></h1>
+        <p id="secDocNote"></p>
+        <div class="editor"><pre id="hl"></pre></div>
+        <div class="actions"><button id="reloadBtn" class="btn" disabled>Сбросить</button><button id="validateBtn" class="btn" disabled>Проверить</button><button id="applyBtn" class="btn" disabled>Применить</button></div>
+      </div>
+      <div class="hint"><i></i>切换左侧菜单查看译名和示例。预览页不连接设备，也不会保存配置。</div>
+    </article>
+  </section>
+  <footer><span>简体中文 · OpenClash 用语</span><span>非官方界面示意</span></footer>
+</main>
+<script src="demo.js"></script>
+<script src="menu.bundle.js"></script>
+</body></html>
