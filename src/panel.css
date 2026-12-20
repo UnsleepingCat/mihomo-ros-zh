@@ -1,0 +1,91 @@
+/* SPDX-License-Identifier: GPL-3.0-only */
+html:lang(zh) {
+  --ui: "Microsoft YaHei", "Microsoft YaHei UI", "微软雅黑", "PingFang SC", "Noto Sans CJK SC", "Source Han Sans SC", sans-serif;
+  --mono: "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, "Cascadia Mono", "Microsoft YaHei", "PingFang SC", monospace;
+}
+html:lang(zh) :is(.act-label,.act-sub,.explorer-title,.explorer-hint,.file-tag,.login,.login-label,.login-hint,.login-msg,.btn,.ibtn,.dlg,.toast,.output-hint,.tool-card label,.tool-card p,.infoline,.authwarn,#filesTitle,#statusText,#consoleTitle,#cfgPath,li[data-sec] .file-name,li[data-tool] .file-name) {
+  font-family: var(--ui);
+  text-transform: none;
+  letter-spacing: normal;
+}
+html:lang(zh) :is(.act-label,li[data-sec] .file-name,li[data-tool] .file-name) { font-size: 13px; }
+html:lang(zh) :is(.explorer-title,.file-tag,.act-sub,#statusText,#consoleTitle) { font-size: 12px; }
+html:lang(zh) .login-label { min-width: 5em; }
+html:lang(zh) :is(.tool-card p,#dlgText,.explorer-hint) { line-height: 1.7; }
+html:lang(zh) .btn { white-space: nowrap; }
+html:lang(zh) .tabbar-actions { flex-shrink: 0; }
+html:lang(zh) :is(#code,#hl,#gutter) { font-family: var(--mono); }
+html:lang(zh) #toolBackup #backupLog { font-family: var(--ui); line-height: 1.65; }
+html:lang(zh) #oczhAdd {font-family:var(--ui); color:#edba66;white-space:nowrap}
+#oczhRules {box-sizing:border-box;width:min(580px,95vw);max-height:94dvh;overflow:auto;padding:20px;background:#21242d;color:#f2f3f6;border:1px solid #515664;border-radius:12px;font:14px/1.65 var(--ui);color-scheme:dark}
+#oczhRules::backdrop {background:#090c12aa}
+#oczhRules h3 {margin:0 0 16px;font-size:18px}
+#oczhRules :is(input,select,button) {font:inherit;border-radius:6px;border:1px solid #525764;background:#181b22;color:inherit;padding:7px 12px}
+#oczhRules :is(input,select) {display:block;width:100%;box-sizing:border-box;margin:5px 0 14px}
+#oczhRules [hidden]{display:none}
+#oczhRules p {color:#ced2dc;white-space:normal}
+#oczhRules [role=status] {color:#ffd489}
+#oczhRules button {cursor:pointer}
+#oczhRules .oczhFoot button:last-child {float:right;background:#efbb68;color:#17191e;font-weight:600}
+#oczhRules button:disabled {display:none}
+#oczhRules textarea {display:block;box-sizing:border-box;width:100%;min-height:104px;resize:vertical;font:13px/1.65 var(--mono);padding:10px;margin:6px 0;color:#f7f8ff;background:#14171e;border:1px solid #656e80;border-radius:6px;white-space:pre;overflow:auto}
+#oczhRules input[type=checkbox]{display:inline-block;vertical-align:middle;width:auto;margin:0 6px 0 0;accent-color:#efbb68}
+#oczhRules label {display:block;margin:4px 0;color:#e6e9f1}
+#oczhRules .oczhLayout label:has(input[type=checkbox]) {display:inline-block;margin-right:14px}
+#oczhRules small {display:block;overflow-wrap:anywhere;color:#bdc8d8}
+#oczhRules div button {display:block;margin:8px 0;color:#ffd489}
+#oczhRules :is(input,select) {margin-bottom:6px}
+#oczhRules p {margin:9px 0;font-size:13px}
+#oczhRules [role=status] {font-weight:600}
+#oczhRules .oczhBar {display:flex;align-items:center;justify-content:space-between}
+#oczhRules .oczhBar button {margin:0;padding:3px 10px;font-size:13px}
+#oczhRules [hidden] {display:none!important}
+#oczhRules select {text-overflow:ellipsis}
+#oczhRules [aria-live] {margin:0 0 8px;color:#a8cde9}
+#oczhRules {width:min(1130px,calc(100vw - 32px));height:1130px;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);padding:0;background:#20232c;border:1px solid #414651;box-shadow:0 24px 84px #0008;overflow:auto}
+#oczhRules h3 {font:700 21px/1.4 var(--ui);padding:20px 28px 17px;border-bottom:1px solid #3b404b;margin:0}
+#oczhRules .oczhLayout {display:grid;grid-template-columns:1.18fr 1fr;gap:28px;padding:21px 28px}
+#oczhRules .oczhLayout section {min-width:0;display:block;padding:0}
+#oczhRules .oczhGuide {display:block;position:static;width:auto;min-width:0;padding:20px 22px;border:1px solid #3b414c;border-radius:10px;background:#191c24;font:14px/1.65 var(--ui);text-align:left;color:#e8ebf2}
+#oczhRules .oczhHeading {display:flex;align-items:center;justify-content:space-between}
+#oczhRules .oczhHeading span {font-size:12px;color:#a7b1c2}
+#oczhRules .oczhGuide strong {font-size:15px;color:#f0f1f6}
+#oczhPlace {display:block;margin:7px 0 0;font-size:19px;color:#f5c67e}
+#oczhRules .oczhGuide p {margin:6px 0 16px;color:#c1cad9;font-size:14px;overflow-wrap:anywhere}
+#oczhRules .oczhOrder {margin:10px 0 12px;border:1px solid #3b404c;border-radius:7px;overflow:hidden}
+#oczhRules .oczhOrder div {display:flex;gap:10px;align-items:center;padding:8px 10px;background:#222632;color:#c2ccda}
+#oczhRules .oczhOrder span {min-width:48px;font-size:12px}
+#oczhRules .oczhOrder code {font:13px/1.5 var(--mono);color:inherit;overflow-wrap:anywhere;background:none;padding:0;white-space:normal}
+#oczhRules .oczhOrder .oczhNew {background:#393127;color:#ffd18e;box-shadow:inset 3px 0 #efbb68}
+#oczhRules .oczhGuide ul {display:grid;gap:7px;padding:0 0 0 19px;margin:7px 0 0;color:#c1cad9;list-style:disc}
+#oczhRules .oczhGuide li {display:list-item;white-space:normal}
+#oczhRules .oczhGuide li::marker {color:#efbb68}
+#oczhRules .oczhFoot {display:flex;align-items:center;gap:12px;padding:14px 28px;background:#20232c;border-top:1px solid #3b404b;position:sticky;bottom:0;z-index:1}
+#oczhRules .oczhFoot button {margin:0;white-space:nowrap;padding:8px 18px}
+#oczhRules .oczhFoot p {flex:1;margin:0}
+#oczhRules textarea {height:136px;position:static}
+#oczhRules :is(button,input,select,textarea):focus-visible {outline:2px solid #efbb68;outline-offset:1px}
+#oczhRules[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden}
+#oczhRules .oczhLayout {min-height:0;overflow:auto;overscroll-behavior:contain}
+#oczhRules #oczhText {height:266px;min-height:136px;resize:vertical}
+@media(min-width:971px) and (min-height:1000px){
+ #oczhRules .oczhLayout {padding-block:28px}
+ #oczhRules .oczhLayout section>div {margin-bottom:14px}
+ #oczhRules .oczhGuide {padding:26px}
+ #oczhRules .oczhOrder div {padding-block:13px}
+ #oczhRules .oczhGuide ul {gap:14px}
+ #oczhRules .oczhGuide p {margin:12px 0 24px}
+}
+#oczhRules .oczhNote {font-size:13px;line-height:20px;margin:5px 0 0;overflow-wrap:anywhere}
+#oczhRules .oczhFoot{position:static}
+@media(max-width: 970px){
+ #oczhRules .oczhLayout {grid-template-columns:minmax(0,1fr);padding:16px;gap:14px}
+ #oczhRules .oczhGuide {padding:14px}
+ #oczhRules .oczhFoot {padding:12px 16px;flex-wrap:wrap;justify-content:flex-end}
+ #oczhRules .oczhFoot p {flex-basis:100%}
+ #oczhRules h3 {padding:16px}
+}
+@media(max-width: 740px) {
+  html:lang(zh) .tabbar-actions .btn { padding-inline: 6px; font-size: 12px; }
+  html:lang(zh) .tabbar-actions .split-caret { padding-inline: 4px; }
+}
