@@ -1,0 +1,129 @@
+<!doctype html><html lang="ru">
+<meta charset="UTF-8">
+<title>mihomo-ros-zh · browser checks</title>
+<link rel="stylesheet" href="../src/panel.css">
+<body>
+<output id="result">RUNNING</output>
+<nav class="act">
+  <button class="act-btn active" data-view="yaml"><svg width="5" height="5"></svg><span class="act-label">Конфиг</span></button>
+  <button class="act-btn" data-view="provider-rules"><span class="act-label">provider-rules</span></button>
+</nav>
+<div id="filesTitle">Разделы</div><ul id="filesList"></ul>
+<div id="secDocNote"></div><span id="cfgPath">config.yaml</span>
+<div class="editor"><textarea id="code">mode: rule
+# Проверить</textarea><pre id="hl">Проверить</pre><div id="gutter">1</div></div>
+<div id="toast"></div><button id="applyBtn" class="btn">Применить</button>
+<button id="validateBtn" class="btn">Проверить</button><div id="consoleBody"></div>
+<div id="dlgText">Пересоздаёт порты, листенеры и TUN и разрывает текущие соединения.</div>
+<div class="tool-card" id="toolBackup"><h3>Бэкап и восстановление</h3><p>demo</p><textarea id="backupLog">Сохранить</textarea></div>
+<form id="loginForm"><label for="loginUser"><span class="login-label">login:</span></label><input id="loginUser"><label for="loginPass"><span class="login-label">password:</span></label><input type="password" id="loginPass"><p id="loginMsg">подождите 12 с</p></form>
+<script>
+// Headless --virtual-time-budget can advance timers without a paint.
+if(location.search.includes("virtual")) window.requestAnimationFrame=cb=>setTimeout(()=>cb(performance.now()),16);
+let testReply=401;
+window.fetch=async(url,opt)=>{
+  if(url!=="/cgi-bin/oczh-groups"||opt.credentials!=="same-origin"||opt.method!=="GET")throw Error("unexpected request");
+  const r=testReply;
+  return {ok:Array.isArray(r),status:Array.isArray(r)?200:r,json:async()=>({proxies:r.map(name=>({name}))})};
+};
+const q=s=>document.querySelector(s), list=q("#filesList");
+const expected={"whole":"配置文件","general":"常规设置","dns":"DNS 设置","sniffer":"域名嗅探","tun":"TUN 模式","hosts":"Hosts 配置","ntp":"NTP 时间同步","proxies":"服务器节点配置","proxy-groups":"策略组配置","proxy-providers":"代理集配置","rules":"规则设置","rule-providers":"规则集","sub-rules":"子规则","listeners":"入站监听","profile":"本地缓存","experimental":"实验性功能","tunnels":"隧道转发"};
+for(const key of Object.keys(expected)){
+  const li=document.createElement("li"), span=document.createElement("span");
+  li.dataset.sec=key;span.className="file-name";span.textContent=key;
+  if(key==="rules")li.className="sel";
+  li.append(span);list.append(li);
+}
+const native=location.search.includes("native");
+if(native) window.i18n={lang:"en",onChange(f){this.notify=f;},set(l){
+  this.lang=l;document.documentElement.lang=l;this.notify();
+}};
+let clicked=0;
+q("#validateBtn").addEventListener("click",()=>{clicked++;q("#consoleBody").textContent="Ошибка валидации";});
+const old=q("#code").value;
+</script>
+<script src="../docs/menu.bundle.js"></script>
+<script>
+const pause=()=>new Promise(r=>setTimeout(r,90));
+let n=0;function ok(cond,description){if(!cond)throw Error(description);n++}
+(async()=>{
+  if(native){
+    ok(q(".act-label").textContent==="Конфиг","English untouched");
+    window.i18n.set("zh");await pause();
+  }
+  ok(q(".act-label").textContent==="配置管理","navigation");
+  ok(q("nav svg"),"icon");
+  for(const row of list.children)ok(row.firstElementChild.textContent===expected[row.dataset.sec],row.dataset.sec);
+  ok(q("#cfgPath").textContent==="config.yaml › 规则设置","path");
+  ok(q("#secDocNote").textContent.includes("匹配"),"note");
+  ok(q("#dlgText").textContent.includes("断开"),"reload warning");
+  ok(q("#applyBtn").innerText==="应用配置","apply");
+  ok(q("#toolBackup h3").innerText==="备份与还原","tools");
+  ok(q(".login-label").textContent==="用户名" && q("#loginMsg").textContent.includes("12 秒"),"login");
+  ok(getComputedStyle(q(".act-label")).fontFamily.startsWith('"Microsoft YaHei"'),"font");
+  ok(getComputedStyle(q("#code")).fontFamily.includes("Mono"),"editor font");
+  q("#validateBtn").click();await pause();
+  ok(clicked===1&&q("#consoleBody").textContent==="配置校验失败","handler");
+  q("#toast").textContent="Скопировано";
+  list.innerHTML='<li data-file="test"><span class="file-name">Сохранить</span><span class="file-tag">выкл</span></li>';
+  await pause();
+  ok(q(".file-tag").textContent==="已停用"&&q(".file-name").textContent==="Сохранить","filename");
+  ok(q("#toast").textContent==="已复制","toast");
+  ok(q("#code").value===old && q("#hl").textContent==="Проверить" && q("#backupLog").value==="Сохранить","editor");
+  const log=q("#backupLog"), message="Готово. Файлов в бандле: 9";
+  log.value=message;
+  ok(log.value==="备份完成，共 9 个文件。","JSON backup");
+  log.value="Готово. Размер архива: 12345 байт.";
+  ok(log.value==="备份完成，备份文件大小为 12345 字节。","TAR backup");
+  log.value="Восстановлено: 8, пропущено: 1";
+  log.value+="\nОшибка: Это не JSON.\nфайл.yaml";
+  ok(log.value==="已还原 8 个文件，跳过 1 个文件。\n错误：文件内容不符合 JSON 格式。\nфайл.yaml","restore");
+  log.value="";
+  ok(log.value==="","clear");
+  log.value=message;
+  q("#code").value=message;
+  ok(q("#code").value===message,"isolated");
+  if(native){
+    q("#validateBtn").textContent="Check";
+    window.i18n.set("en");await pause();
+    ok(log.value===message,"restore log");
+    ok(q("#validateBtn").textContent==="Check","native update wins");
+    ok(q(".act-label").textContent==="Конфиг" && q(".login-label").textContent==="login:","restore");
+    window.i18n.set("zh");await pause();ok(q(".act-label").textContent==="配置管理","switch back");ok(log.value==="备份完成，共 9 个文件。","retranslate");
+  }
+  list.innerHTML='<li class="sel" data-sec="whole"><span class="file-name">whole</span></li>';
+  const ed=q("#code");
+  ed.value="proxy-groups: []\nrule-providers: {}\nrules:\n# BEGIN RB5009-PRIORITY-V1\n- DOMAIN,x.test,DIRECT\n# END RB5009-PRIORITY-V1\n- MATCH,DIRECT\n";
+  let changes=0;ed.oninput=()=>changes++;
+  await pause();
+  q("#oczhAdd").click();await pause();
+  ok(!q("#oczhRules").textContent.includes("添加方式"),"mode removed");
+  const pol=q("#oczhPolicy");
+  ok(pol.options.length===4&&!pol.value,"offline fallback");
+  const refreshGroups=q(".oczhBar button");
+  ok(q("#oczhRules").textContent.includes("重新登录"),"401");
+  testReply=["PROXY","日本","日本","      ","🚀 节点选择"];await refreshGroups.onclick();
+  ok(pol.value==="PROXY"&&pol.options.length===7&&pol.textContent.includes("🚀 节点选择")&&q("#oczhRules").textContent.includes("1 个纯空白名称"),"read groups");
+  testReply=["香港"];await refreshGroups.onclick();
+  ok(!pol.value&&!pol.textContent.includes("日本")&&pol.textContent.includes("香港"),"refresh groups");
+  testReply=502;await refreshGroups.onclick();
+  ok(!pol.textContent.includes("香港")&&q("#oczhRules").textContent.includes("内核失败"),"502 stale list");
+  pol.selectedIndex=3;pol.onchange();
+  const manual=q("#oczhRules input[aria-label]");
+  manual.value="PROXY";
+  const type=q("#oczhRules select");
+  ok(type.options.length===37,"count");
+  ok(q(".oczhNote").textContent==="示例 api.example.com。文本框不为空时，仅提交框内规则。示例不会自动写入。","combined hint");
+  ok(q("#oczhText").offsetHeight>=266,"textarea height");
+  type.value="DOMAIN-SUFFIX";type.onchange();
+  q("#oczhRules input").value="example.com";q("#oczhRules textarea").parentElement.previousElementSibling.click();
+  const area=q("#oczhRules textarea");
+  ok(area.value==="DOMAIN-SUFFIX,example.com,PROXY","generate");
+  area.value+="\n- IP-CIDR,192.0.2.0/24,DIRECT,no-resolve";
+    area.dispatchEvent(new Event("input"));
+  ok(q("#oczhPlace").textContent.includes("第 2 至 3 条"),"position");
+  q("#oczhRules .oczhFoot button:last-child").click();
+  ok(changes===1 && ed.value.includes("DOMAIN-SUFFIX,example.com,PROXY\n- IP-CIDR,192.0.2.0/24,DIRECT,no-resolve"),"batch");
+  q("#result").textContent="PASS "+n+" "+(native?"native":"legacy");
+})().catch(e=>{q("#result").textContent="FAIL "+e.message;});
+</script></body></html>
